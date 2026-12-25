@@ -83,28 +83,7 @@
     observedSections.forEach((section) => navObserver.observe(section));
   }
 
-  // 5. Capability Pillar Filter Pills
-  const filterPills = document.querySelectorAll('.filter-pill');
-  const pillarCards = document.querySelectorAll('.pillar-card');
-
-  filterPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const selected = pill.dataset.pillar;
-
-      filterPills.forEach((btn) => {
-        const active = btn === pill;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-
-      pillarCards.forEach((card) => {
-        const match = selected === 'all' || card.dataset.pillarId === selected;
-        card.classList.toggle('is-dimmed', !match);
-      });
-    });
-  });
-
-  // 6. Contact Modal & Engagement Model Pre-fill
+  // 5. Contact Modal & Engagement Model Pre-fill
   const modal = document.getElementById('contact-modal');
   const openModalBtn = document.getElementById('open-contact-modal');
   const closeModalBtn = document.getElementById('close-contact-modal');
@@ -176,23 +155,7 @@
     });
   }
 
-  // 7. Copy Email Helper
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('kelly@k2waves.com');
-        copyEmailBtn.textContent = 'Copied';
-        setTimeout(() => {
-          copyEmailBtn.textContent = 'Copy';
-        }, 1800);
-      } catch {
-        copyEmailBtn.textContent = 'kelly@k2waves.com';
-      }
-    });
-  }
-
-  // 8. Restrained Hero Tide & Signal Canvas
+  // 6. Restrained Hero Tide & Signal Canvas
   const canvas = document.getElementById('tide-canvas');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

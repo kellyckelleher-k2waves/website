@@ -236,17 +236,18 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1.1rem 0;
-  background: rgba(5, 11, 22, 0.72);
+  padding: 0.9rem 0;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: padding 0.3s ease, background-color 0.3s ease;
+  border-bottom: 1px solid var(--border-light);
+  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  padding: 0.8rem 0;
-  background: rgba(5, 11, 22, 0.92);
+  padding: 0.7rem 0;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 24px -16px rgba(5, 11, 22, 0.25);
 }
 
 .header-inner {
@@ -259,50 +260,12 @@ button {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  color: var(--ink-white);
 }
 
-.brand-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.28rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
-}
-
-.brand-k2 {
-  font-weight: 700;
-}
-
-.brand-waves {
-  font-weight: 400;
-  color: var(--ink-silver);
-}
-
-.brand-waveform {
+.brand-logo-img {
+  height: 36px;
+  width: auto;
   display: block;
-  transition: transform 0.35s var(--ease-editorial);
-}
-
-.brand-lockup:hover .brand-waveform rect {
-  animation: wavePulse 0.85s var(--ease-editorial) alternate infinite;
-}
-
-.brand-lockup:hover .brand-waveform rect:nth-child(odd) {
-  animation-delay: 0.12s;
-}
-
-@keyframes wavePulse {
-  from {
-    transform: scaleY(0.82);
-    transform-origin: center;
-  }
-  to {
-    transform: scaleY(1.08);
-    transform-origin: center;
-  }
 }
 
 .main-nav {
@@ -316,7 +279,7 @@ button {
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-silver);
+  color: var(--ink-slate);
   position: relative;
   transition: color 0.2s ease;
 }
@@ -336,7 +299,7 @@ button {
 
 .main-nav a:hover,
 .main-nav a.is-active {
-  color: var(--ink-white);
+  color: var(--ink-black);
 }
 
 .main-nav a:hover::after,
@@ -359,7 +322,7 @@ button {
   width: 40px;
   height: 40px;
   background: transparent;
-  border: 1px solid var(--border-dark-strong);
+  border: 1px solid var(--border-light-strong);
   border-radius: 50%;
   padding: 0 10px;
 }
@@ -368,7 +331,7 @@ button {
   display: block;
   width: 100%;
   height: 1.5px;
-  background: var(--ink-white);
+  background: var(--ink-black);
   transition: transform 0.25s ease;
 }
 
@@ -758,38 +721,6 @@ button {
   padding: var(--section-pad) 0;
 }
 
-.pillar-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-bottom: 2.25rem;
-}
-
-.filter-pill {
-  background: transparent;
-  border: 1px solid var(--border-dark-strong);
-  color: var(--ink-silver);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  transition: all 0.2s ease;
-}
-
-.filter-pill:hover {
-  border-color: var(--ink-white);
-  color: var(--ink-white);
-}
-
-.filter-pill.is-active {
-  background: var(--accent-ocean);
-  border-color: var(--accent-ocean);
-  color: var(--bg-abyss);
-  font-weight: 600;
-}
-
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -802,17 +733,13 @@ button {
   border-radius: var(--radius-sm);
   padding: clamp(1.75rem, 3vw, 2.5rem);
   transition: border-color 0.3s ease, background-color 0.3s ease,
-    transform 0.3s var(--ease-editorial), opacity 0.3s ease;
+    transform 0.3s var(--ease-editorial);
 }
 
 .pillar-card:hover {
   border-color: var(--accent-ocean);
   background: rgba(26, 163, 196, 0.05);
   transform: translateY(-3px);
-}
-
-.pillar-card.is-dimmed {
-  opacity: 0.34;
 }
 
 .pillar-top {
@@ -914,7 +841,7 @@ button {
 
 .engagement-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -1130,10 +1057,11 @@ button {
 
 .portrait-frame .portrait-img {
   aspect-ratio: 4 / 5;
+  object-position: top center;
 }
 
 .manifesto-callout {
-  margin: 2rem 0;
+  margin: 2rem 0 0;
   padding: 1.5rem 1.75rem;
   border-left: 3px solid var(--accent-ocean);
   background: var(--bg-mist);
@@ -1146,19 +1074,6 @@ button {
   font-weight: 500;
   line-height: 1.4;
   color: var(--ink-black);
-}
-
-.about-signoff p {
-  margin: 0 0 0.5rem;
-  color: var(--ink-slate);
-}
-
-.about-signoff strong {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ink-black);
-  letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
@@ -1188,42 +1103,6 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-
-.contact-direct-note {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-silver);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.inline-email-link {
-  color: var(--ink-white);
-  border-bottom: 1px solid var(--accent-ocean);
-}
-
-.copy-email-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-dark-strong);
-  color: var(--ink-white);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.copy-email-btn:hover {
-  border-color: var(--accent-ocean);
-  background: var(--accent-ocean-soft);
 }
 
 /* Footer */
@@ -1241,8 +1120,15 @@ button {
   border-bottom: 1px solid var(--border-dark);
 }
 
-.footer-lockup .brand-wordmark {
-  font-size: 1.5rem;
+.footer-lockup {
+  background: var(--bg-paper);
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+}
+
+.footer-logo-img {
+  height: 40px;
+  width: auto;
 }
 
 .footer-tagline {
